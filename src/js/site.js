@@ -50,11 +50,25 @@
 
     let firstUpcoming = null;
 
+    // Same Arizona-time "today" as the banner, so the highlighted row matches it.
+    let todayIso = "";
+    try {
+      todayIso = new Date().toLocaleDateString("en-CA", { timeZone: "America/Phoenix" });
+    } catch (e) {}
+
     Array.prototype.forEach.call(body.children, function (tr, i) {
       const iso = tr.getAttribute("data-date") || "";
       const parts = iso.split("-").map(Number);
       const d = parts.length === 3 ? new Date(parts[0], parts[1] - 1, parts[2]) : null;
       const isPast = d && !isNaN(d.getTime()) && d < today;
+
+      if (iso && iso === todayIso) {
+        tr.classList.add("table-warning", "fw-semibold");
+        const badge = document.createElement("span");
+        badge.className = "badge text-bg-warning ms-2 align-middle";
+        badge.textContent = "Today";
+        if (tr.firstElementChild) tr.firstElementChild.appendChild(badge);
+      }
 
       if (isPast) {
         tr.classList.add("text-body-secondary", "opacity-50");
