@@ -63,9 +63,9 @@
       const isPast = d && !isNaN(d.getTime()) && d < today;
 
       if (iso && iso === todayIso) {
-        tr.classList.add("table-warning", "fw-semibold");
+        tr.classList.add("event-today");
         const badge = document.createElement("span");
-        badge.className = "badge text-bg-warning ms-2 align-middle";
+        badge.className = "badge border border-warning text-warning fw-semibold ms-2 align-middle";
         badge.textContent = "Today";
         if (tr.firstElementChild) tr.firstElementChild.appendChild(badge);
       }
