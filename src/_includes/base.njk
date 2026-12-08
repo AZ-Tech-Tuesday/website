@@ -46,6 +46,15 @@
   </div>
 </nav>
 
+{# One hidden banner per event; site.js reveals the one dated today (Arizona time) #}
+{% for e in events | sortByDate %}{% if e.location %}
+<div class="alert alert-warning rounded-0 text-center mb-0 d-none" role="status" data-event-banner data-date="{{ e.date }}">
+  <strong>Today's AZ Tech Tuesday:</strong>
+  {% if e.url %}<a href="{{ e.url }}" target="_blank" rel="noopener" class="alert-link">{{ e.location }}</a>{% else %}{{ e.location }}{% endif %}
+  · 5:30–7:30 PM
+</div>
+{% endif %}{% endfor %}
+
 {{ content | safe }}
 
 <footer class="py-5 border-top border-secondary-subtle">

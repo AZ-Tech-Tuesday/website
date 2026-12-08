@@ -17,6 +17,17 @@
   try { stored = localStorage.getItem("att-theme"); } catch (e) {}
   applyTheme(stored || "dark");
 
+  // Show the event banner on the day of the meeting. "Today" is taken in
+  // Arizona time (no DST), so visitors elsewhere see it on the right day.
+  (function showTodaysBanner() {
+    let today = null;
+    try {
+      today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Phoenix" });
+    } catch (e) { return; }
+    const banner = document.querySelector('[data-event-banner][data-date="' + today + '"]');
+    if (banner) banner.classList.remove("d-none");
+  })();
+
   toggle.addEventListener("click", function () {
     const next = html.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
     applyTheme(next);
